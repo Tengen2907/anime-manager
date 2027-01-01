@@ -1,0 +1,16 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: anime-manager-mysql
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-anime_manager}
+      MYSQL_USER: ${DB_USERNAME:-anime_app}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD no ficheiro .env}
+    ports:
+      - "3306:3306"
+    volumes:
+      - anime_manager_data:/var/lib/mysql
+
+volumes:
+  anime_manager_data:
